@@ -5,7 +5,7 @@ import { By } from "selenium-webdriver";
 import { ZCircusDriver } from "../driver/circus-driver.mjs";
 
 /**
- * Represents a necessary setup that can open a browser.
+ * Opens a Selenium browser session and owns its lifetime.
  */
 export abstract class ZCircusSetupBrowser implements IZCircusSetup<IZCircusDriver> {
   private _acceptInsecureCerts = false;
@@ -15,12 +15,12 @@ export abstract class ZCircusSetupBrowser implements IZCircusSetup<IZCircusDrive
    * Initializes a new instance of this object.
    *
    * @param url -
-   *        The url to open when the browser opens.
+   *        The URL the browser navigates to when the session starts.
    */
   public constructor(public readonly url: string) {}
 
   /**
-   * Releases the driver and destroys it.
+   * Quits the active WebDriver session. The promise rejects if quitting fails.
    */
   public async destroy(): Promise<void> {
     await this._driver?.quit();
@@ -28,10 +28,10 @@ export abstract class ZCircusSetupBrowser implements IZCircusSetup<IZCircusDrive
   }
 
   /**
-   * Sets the flag to accept insecure certs.
+   * Configures whether a new session accepts untrusted certificates.
    *
    * @param value -
-   *        The flag value to set.
+   *        Whether to accept untrusted certificates. Defaults to true when called.
    *
    * @returns
    *        A self reference to this object.
@@ -42,19 +42,20 @@ export abstract class ZCircusSetupBrowser implements IZCircusSetup<IZCircusDrive
   }
 
   /**
-   * Constructs the starting builder for this browser.
+   * Creates the Selenium builder for the target browser.
    *
    * @returns
-   *        The starting builder for this browser.
+   *        The browser-specific builder. The promise rejects if configuration fails.
    */
   public abstract builder(): Promise<Builder>;
 
   /**
-   * Constructs a new browser window and navigates to it.
+   * Starts a session and navigates to the configured URL. Reuses the
+   * existing session on later calls until it is destroyed.
    *
    * @returns
-   *        The driver that can be used to query the browser.
-   *        This will point to the html element on the page.
+   *        A driver rooted at the current page’s `html` element. The promise
+   *        rejects if session creation or navigation fails.
    */
   public async setup(): Promise<IZCircusDriver> {
     if (this._driver == null) {

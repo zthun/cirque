@@ -3,19 +3,20 @@ import { Browser, Builder, Capabilities } from "selenium-webdriver";
 import { ZCircusSetupBrowser } from "./circus-setup-browser.mjs";
 
 /**
- * A setup module for the firefox driver.
+ * Opens a Firefox session through Selenium WebDriver.
  */
 export class ZCircusSetupFirefox extends ZCircusSetupBrowser {
   /**
    * Initializes a new instance of this object.
    *
    * @param url -
-   *        The url to route to.
+   *        The URL to open when the session starts.
    */
   public constructor(public readonly url: string) {
     super(url);
   }
 
+  /** {@inheritDoc ZCircusSetupBrowser.builder} */
   public builder(): Promise<Builder> {
     return Promise.resolve(
       new Builder()

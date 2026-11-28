@@ -1,7 +1,7 @@
 import type { IZCircusDriver } from "../driver/circus-driver.mjs";
 
 /**
- * Represents a helper class to construct component models in a common way.
+ * Stores the driver that component model methods use to query and interact with the UI.
  */
 export abstract class ZCircusComponentModel {
   /**
@@ -14,12 +14,14 @@ export abstract class ZCircusComponentModel {
 }
 
 /**
- * Represents the type for a circus component model.
+ * The constructor and static selector required by `ZCircusBy`.
+ *
+ * @typeParam T -
+ *        The model created by the constructor.
  */
 export type ZCircusComponentConstructor<T extends ZCircusComponentModel> = {
   /**
-   * The selector that can be used to query
-   * any of the components on the current driver context.
+   * The CSS selector for the root element of each component instance.
    */
   Selector: string;
 

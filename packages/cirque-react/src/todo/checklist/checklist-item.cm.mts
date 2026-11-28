@@ -6,23 +6,24 @@ import {
 } from "@zthun/cirque";
 
 /**
- * Represents the component model for the individual items.
+ * Reads and edits a checklist item through its text input.
  */
 export class ZChecklistItemComponentModel extends ZCircusComponentModel {
+  /** The selector for the checklist item’s root element. */
   public static readonly Selector = ".ZChecklistItem-root";
 
   /**
    * Gets the underlying input element that handles the user actions.
    *
    * @returns
-   *      The driver for the underlying input element.
+   *        The driver for the underlying input element.
    */
   private _input(): Promise<IZCircusDriver> {
     return this.driver.select("input");
   }
 
   /**
-   * Gets the current value of the checklist item.
+   * Reads the checklist item or replaces its text before reading it.
    *
    * @param value -
    *        The value to set.  If this is undefined, then
@@ -43,14 +44,11 @@ export class ZChecklistItemComponentModel extends ZCircusComponentModel {
   }
 
   /**
-   * Appends value of the item by inputting from the keyboard.
-   *
-   * If you want to set the entire value, you must use clear
-   * following this method, or pass the desired value into the
-   * value method.
+   * Clicks the input and types text at the resulting caret position.
+   * Use {@link ZChecklistItemComponentModel.value} to replace the entire value.
    *
    * @param value -
-   *        The value to set.
+   *        The text to type.
    *
    * @returns
    *        The current value.

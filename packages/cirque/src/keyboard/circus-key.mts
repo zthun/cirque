@@ -15,18 +15,12 @@ export interface IZCircusKey {
   upper: string;
 
   /**
-   * The keycode of the actual key on the keyboard.
+   * The physical key identifier, such as `KeyA` or `ShiftLeft`.
    */
   code: string;
 
   /**
-   * Whether or not the key is printable.
-   *
-   * Printable keys are keys that can be displayed
-   * on a document or printer paper.
-   *
-   * White space is considered printable so those
-   * count here.
+   * Whether the key represents a printable character, including whitespace.
    */
   printable: boolean;
 
@@ -39,7 +33,7 @@ export interface IZCircusKey {
   modifier: boolean;
 
   /**
-   * A key that modifies the lower case to upper case.
+   * Whether the key changes which value other keys produce, as Shift and Caps Lock do.
    */
   shift: boolean;
 
@@ -59,9 +53,9 @@ export class ZCircusKeyBuilder {
    * Initializes a new instance of this object.
    *
    * @param key -
-   *        The key value as a lower case variant.
+   *        The base key value. The shifted value starts with the same value.
    * @param code -
-   *        The key code.
+   *        The physical key identifier.
    */
   public constructor(key: string, code: string) {
     this._key = {
@@ -76,7 +70,7 @@ export class ZCircusKeyBuilder {
   }
 
   /**
-   * Sets the upper case variant of this key.
+   * Sets the shifted value of this key.
    *
    * @param key -
    *        The key to set.
@@ -137,7 +131,7 @@ export class ZCircusKeyBuilder {
    * Builds the key.
    *
    * @returns
-   *      A shallow copy of the built key.
+   *        A shallow copy of the built key.
    */
   public build(): IZCircusKey {
     return { ...this._key };

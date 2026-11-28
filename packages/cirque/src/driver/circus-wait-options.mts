@@ -1,32 +1,27 @@
 /**
- * Represents options for waits.
+ * Controls the delay, timeout, and diagnostic description of a driver wait.
  */
 export interface IZCircusWaitOptions {
   /**
-   * The user friendly description for what is being awaited for.
+   * An explanation of the condition to include in a timeout error.
    */
   description?: string;
 
   /**
-   * The amount of time to wait before the first check.
-   *
-   * This is a bit different than the check polling, since it is useful
-   * for waiting for things that happen outside the control of the tester.
-   * For example, animations may run for 1 second before your component is
-   * really ready to be interacted with.  Your wait may say it's ready
-   * because it found the element it was looking for, but if it is animating,
-   * certain child components may be out of bounds or non-interactive.
+   * The delay in milliseconds before checking the condition for the first time.
+   * For example, use this delay to let an animation complete before checking
+   * whether an element is ready.
    */
   debounce: number;
 
   /**
-   * The amount of time to wait before the wait option fails.
+   * The timeout in milliseconds, measured after the initial delay.
    */
   timeout: number;
 }
 
 /**
- * Represents the builder for wait options.
+ * Builds wait options with a default timeout of 10,000 ms and an initial delay of 0 ms.
  */
 export class ZCircusWaitOptionsBuilder {
   private _wait: IZCircusWaitOptions;
@@ -45,7 +40,7 @@ export class ZCircusWaitOptionsBuilder {
    * Sets the description.
    *
    * @param val -
-   *        The value to set.
+   *        The description to include in a timeout error.
    *
    * @returns
    *        This object.
@@ -56,10 +51,13 @@ export class ZCircusWaitOptionsBuilder {
   }
 
   /**
-   * Sets the debounce timeout.
+   * Sets the delay before checking the condition.
    *
    * @param val -
-   *        The value to set.
+   *        The initial delay in milliseconds.
+   *
+   * @returns
+   *        This builder.
    */
   public debounce(val: number): this {
     this._wait.debounce = val;
@@ -70,10 +68,10 @@ export class ZCircusWaitOptionsBuilder {
    * Sets the timeout.
    *
    * @param val -
-   *        The value to set.
+   *        The timeout in milliseconds.
    *
    * @returns
-   *        This object.
+   *        This builder.
    */
   public timeout(val: number): this {
     this._wait.timeout = val;
@@ -84,7 +82,7 @@ export class ZCircusWaitOptionsBuilder {
    * Gets the built options.
    *
    * @returns
-   *        The built options.
+   *        A copy of the builder’s current options.
    */
   public build(): IZCircusWaitOptions {
     return { ...this._wait };

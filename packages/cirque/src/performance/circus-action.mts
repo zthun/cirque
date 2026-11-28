@@ -5,7 +5,7 @@ import type { IZCircusKey } from "../keyboard/circus-key.mjs";
  */
 export enum ZCircusActionType {
   /**
-   * User presses a mouse button down (no-release).
+   * Presses and holds a mouse button.
    */
   MouseDown = "mouse-down",
   /**
@@ -13,7 +13,7 @@ export enum ZCircusActionType {
    */
   MouseUp = "mouse-up",
   /**
-   * User presses a key on the keyboard (no-release).
+   * Presses and holds a keyboard key.
    */
   KeyDown = "key-down",
   /**
@@ -21,26 +21,33 @@ export enum ZCircusActionType {
    */
   KeyUp = "key-up",
   /**
-   * A custom action that may or may not be done by the user.
+   * Invokes a custom asynchronous callback.
    */
   Magic = "magic",
 }
 
 /**
- * Represents an action with a given context.
+ * A single step of an act with a payload determined by its action type.
+ *
+ * @typeParam TContext -
+ *        The payload type for the action.
  */
 export interface IZCircusAction<TContext = any> {
+  /** The operation the driver should perform. */
   name: ZCircusActionType;
+
+  /** The key, mouse button, or callback for the operation. */
   context: TContext;
 }
 
 /**
- * The context for when clicking a mouse button.
+ * The mouse button to press or release.
  */
 export type ZCircusMouseButton = "Left" | "Right" | "Middle";
 
 /**
- * A function that does something and returns a promise.
+ * A custom step that the driver awaits as part of an act. A rejected promise
+ * stops the remaining steps.
  */
 export type ZCircusMagicFunction = () => Promise<any>;
 
@@ -53,7 +60,7 @@ export type ZCircusMagicFunction = () => Promise<any>;
  *        The action to match.
  *
  * @returns
- *        Positive if the action name is one of the given types.
+ *        True if the action name matches one of the given types.
  */
 const _isActionOneOf = (
   types: ZCircusActionType[],
@@ -89,7 +96,7 @@ export function isKeyboardAction(
  *        The action to check.
  *
  * @returns
- *        True if the action represents a mouse event.
+ *        True if the action presses or releases a mouse button.
  */
 export function isMouseAction(
   action: IZCircusAction,
@@ -101,13 +108,13 @@ export function isMouseAction(
 }
 
 /**
- * Gets whether an action represents magic.
+ * Checks whether an action invokes an asynchronous callback.
  *
  * @param action -
  *        The action to check.
  *
  * @returns
- *        True if the action represents a magic event.
+ *        True if the action is a custom callback.
  */
 export function isMagicAction(
   action: IZCircusAction,

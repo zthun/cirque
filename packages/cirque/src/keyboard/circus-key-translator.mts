@@ -2,9 +2,10 @@ import type { IZCircusKey } from "./circus-key.mjs";
 import { ZCircusKeyboardQwerty } from "./circus-keyboard-qwerty.mjs";
 
 /**
- * A translator that can convert from characters and keys to ZCircusKey objects.
+ * Looks up a key descriptor by its shifted or base value.
  */
 export class ZCircusKeyTranslator {
+  /** Resolves values from the built-in QWERTY key map. */
   public static readonly Qwerty = new ZCircusKeyTranslator(
     Object.values(ZCircusKeyboardQwerty),
   );
@@ -26,11 +27,10 @@ export class ZCircusKeyTranslator {
   }
 
   /**
-   * Translates the key or code to a ZCircusKey
+   * Looks up a key by value, checking base values first.
    *
    * @param keyOrCode -
-   *        The code value (upper or lower case) or
-   *        keycode value to translate.
+   *        The shifted or base key value, such as `A` or `a`.
    *
    * @returns
    *        The actual key representation of the specified key

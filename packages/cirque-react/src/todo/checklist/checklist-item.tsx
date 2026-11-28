@@ -1,20 +1,23 @@
 import { get } from "lodash-es";
 import type { FormEvent } from "react";
 
+/** Props for a controlled checklist item. */
 export interface IZChecklistItem {
+  /** The text displayed in the item’s input. */
   value: string;
 
+  /** Receives the new input text as the user types. */
   onValueChange: (next: string) => void;
 }
 
 /**
- * Represents a checklist item.
+ * Renders an editable item in a checklist.
  *
  * @param props -
- *        The properties for this checklist.
+ *        The item text and its change handler.
  *
  * @returns
- *        The jsx to render this component.
+ *        The list item containing the text input.
  */
 export function ZChecklistItem(props: IZChecklistItem) {
   const { value, onValueChange } = props;

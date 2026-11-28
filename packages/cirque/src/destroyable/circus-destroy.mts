@@ -1,29 +1,27 @@
 /**
- * Represents an object that can potentially be destroyed.
+ * An object that may provide asynchronous cleanup.
  */
 export interface IZCircusDestroy {
   /**
-   * Destroys the session.
-   *
-   * This releases all memory and items used by this object.
-   * If nothing is used, then this may do nothing.
+   * Releases resources owned by the object. The promise rejects if cleanup fails.
    */
   destroy?: () => Promise<void>;
 }
 
 /**
- * A helper object that allows you to run the destroy command
- * on multiple objects.
+ * Runs cleanup for drivers, setups, and other objects with a destroy method.
  */
 export abstract class ZCircusDestroy {
   /**
-   * Runs destroy on every destructible object that can be destroyed.
-   *
-   * This way of destruction is dependant on order.
+   * Awaits each object’s cleanup in argument order.
    *
    * @param destructible -
-   *        The list of objects to destroy.  If any of these are null or
-   *        undefined, then that object is skipped.
+   *        The objects to destroy. Missing entries and objects without a
+   *        destroy method are skipped.
+   *
+   * @returns
+   *        A promise that resolves after cleanup. If a destroy call fails,
+   *        the promise rejects and later objects are skipped.
    */
   public static async sequential(
     ...destructible: (IZCircusDestroy | undefined | null)[]

@@ -4,7 +4,7 @@ import { flush } from "../util/flush.mjs";
 import { ZCircusSetupHtmlElement } from "./circus-setup-html-element.mjs";
 
 /**
- * Represents a setup that renders a react component.
+ * Mounts HTML markup in a div attached to the document body.
  */
 export class ZCircusSetupHtml implements IZCircusSetup {
   private _node: ZCircusSetupHtmlElement | null = null;
@@ -13,9 +13,7 @@ export class ZCircusSetupHtml implements IZCircusSetup {
    * Gets whether the setup has been initialized.
    *
    * @returns
-   *        True if the setup method was invoked and is not destroyed.
-   *        False if it was never invoked and this setup has not been
-   *        destroyed.
+   *        True if setup retains a mounted container.
    */
   public async initialized() {
     const _initialized = await this._node?.initialized();
@@ -26,12 +24,12 @@ export class ZCircusSetupHtml implements IZCircusSetup {
    * Initializes a new instance of this object.
    *
    * @param _html -
-   *        The html string to render under a div container.
+   *        The HTML markup to place inside the container.
    */
   public constructor(private _html: string) {}
 
   /**
-   * Destroys / Removes the element from the DOM.
+   * Removes the mounted container and yields to the event loop.
    */
   public async destroy(): Promise<void> {
     await this._node?.destroy();
@@ -40,11 +38,11 @@ export class ZCircusSetupHtml implements IZCircusSetup {
   }
 
   /**
-   * Renders the element and returns the result once it is ready.
+   * Mounts the markup in a div and yields to the event loop.
    *
    * @returns
-   *      The result of the render. Returns a rejected
-   *      result if the render never becomes ready.
+   *        A driver rooted at the mounted container. The promise rejects
+   *        if mounting fails.
    */
   public async setup(): Promise<IZCircusDriver> {
     const element = document.createElement("div");

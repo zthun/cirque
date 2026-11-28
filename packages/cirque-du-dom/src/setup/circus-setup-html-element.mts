@@ -4,7 +4,7 @@ import { ZCircusDriver } from "../driver/circus-driver.mjs";
 import { flush } from "../util/flush.mjs";
 
 /**
- * Represents a setup that renders a react component.
+ * Clones an HTML element and mounts the clone in the document body.
  */
 export class ZCircusSetupHtmlElement implements IZCircusSetup<IZCircusDriver> {
   private _current: HTMLElement | null;
@@ -13,9 +13,7 @@ export class ZCircusSetupHtmlElement implements IZCircusSetup<IZCircusDriver> {
    * Gets whether the setup has been initialized.
    *
    * @returns
-   *        True if the setup method was invoked and is not destroyed.
-   *        False if it was never invoked and this setup has not been
-   *        destroyed.
+   *        True if setup retains a mounted container.
    */
   public initialized() {
     return Promise.resolve(this._current != null);
@@ -25,12 +23,12 @@ export class ZCircusSetupHtmlElement implements IZCircusSetup<IZCircusDriver> {
    * Initializes a new instance of this object.
    *
    * @param _template -
-   *        The node template that will be copied.
+   *        The source element to clone, including its descendants.
    */
   public constructor(private _template: HTMLElement) {}
 
   /**
-   * Destroys / Removes the element from the DOM.
+   * Removes the mounted container and yields to the event loop.
    */
   public async destroy(): Promise<void> {
     this._current?.remove();
@@ -39,11 +37,11 @@ export class ZCircusSetupHtmlElement implements IZCircusSetup<IZCircusDriver> {
   }
 
   /**
-   * Renders the element and returns the result once it is ready.
+   * Appends a deep clone of the template and yields to the event loop.
    *
    * @returns
-   *      The result of the render. Returns a rejected
-   *      result if the render never becomes ready.
+   *        A driver rooted at the mounted container. The promise rejects
+   *        if mounting fails.
    */
   public async setup(): Promise<IZCircusDriver> {
     this._current = this._template.cloneNode(true) as HTMLElement;

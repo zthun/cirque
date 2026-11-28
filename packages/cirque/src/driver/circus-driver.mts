@@ -3,7 +3,7 @@ import type { IZCircusAct } from "../performance/circus-act.mjs";
 import type { IZCircusWaitOptions } from "./circus-wait-options.mjs";
 
 /**
- * Represents a driver that manages search and action criteria on a page object model.
+ * Queries and interacts with the UI within a driver’s current element.
  */
 export interface IZCircusDriver extends IZCircusDestroy {
   /**
@@ -23,10 +23,10 @@ export interface IZCircusDriver extends IZCircusDestroy {
    * @param attribute -
    *        The attribute to retrieve.
    * @param fallback -
-   *        The fallback value in case the attribute is not set.
+   *        The value to use when the attribute is missing.
    *
    * @returns
-   *        The attribute value, or null if no such value exists.
+   *        The attribute value or the supplied fallback.
    */
   attribute<T extends string>(attribute: string, fallback: T): Promise<T>;
 
@@ -43,8 +43,7 @@ export interface IZCircusDriver extends IZCircusDestroy {
    * match a given filter.
    *
    * @param filter -
-   *        The filter of classes you want to check for. If you
-   *        just want to get all classes, then just use undefined here.
+   *        The class names to include. Omit this argument to return all classes.
    *
    * @returns
    *        The list of classes that match the filter.
@@ -68,8 +67,7 @@ export interface IZCircusDriver extends IZCircusDestroy {
    *        does not support a value.
    *
    * @returns
-   *      The underlying value of the driver context, or fallback
-   *      if the driver does not support a value.
+   *        The element’s value or the supplied fallback.
    */
   value(fallback: string): Promise<string>;
 
@@ -84,7 +82,7 @@ export interface IZCircusDriver extends IZCircusDestroy {
   value(): Promise<string | null>;
 
   /**
-   * Gets whether the value of the driver context is selected.
+   * Checks the selected state of the current element, such as a checked checkbox.
    *
    * @returns
    *        True if the context is in a selected state.  False otherwise.
@@ -100,7 +98,7 @@ export interface IZCircusDriver extends IZCircusDestroy {
   disabled(): Promise<boolean>;
 
   /**
-   * Looks at the app structure to see if a css selector will produce any results.
+   * Checks whether a CSS selector matches a descendant of the current element.
    *
    * @param selector -
    *        The selector to check.
@@ -112,7 +110,7 @@ export interface IZCircusDriver extends IZCircusDestroy {
   peek(selector: string): Promise<boolean>;
 
   /**
-   * Selects a single item under the driver that matches the css selector.
+   * Selects the first descendant that matches a CSS selector.
    *
    * @param selector -
    *        The selector to query.
@@ -125,7 +123,7 @@ export interface IZCircusDriver extends IZCircusDestroy {
   select(selector: string): Promise<IZCircusDriver>;
 
   /**
-   * Selects all items under this driver that matches the css selector.
+   * Selects all descendants that match a CSS selector.
    *
    * @param selector -
    *        The selector to query.
@@ -139,9 +137,8 @@ export interface IZCircusDriver extends IZCircusDestroy {
   /**
    * Jumps to the body element.
    *
-   * This is useful if you are opening modals
-   * and popups that don't exist from withing the
-   * driver context.
+   * Use the body driver to find elements rendered outside the current context,
+   * such as modal dialogs.
    *
    * @returns
    *        A new driver that contains the document
@@ -159,10 +156,13 @@ export interface IZCircusDriver extends IZCircusDestroy {
   focused(): Promise<IZCircusDriver | null>;
 
   /**
-   * Performs an action against the driver context.
+   * Runs an ordered act against the current element.
    *
    * @param act -
    *        The act to perform.
+   *
+   * @returns
+   *        A promise that resolves when the act completes and rejects if execution fails.
    */
   perform(act: IZCircusAct): Promise<void>;
 
@@ -170,9 +170,14 @@ export interface IZCircusDriver extends IZCircusDestroy {
    * Waits for a certain condition to be met before continuing.
    *
    * @param predicate -
-   *        The predicate to wait for.
+   *        The condition to check. Return `true` when the UI is ready.
    * @param options -
-   *        The options for the wait.
+   *        The initial delay, timeout, and optional description. The default
+   *        wait starts with no delay and times out after 10 seconds.
+   *
+   * @returns
+   *        A promise that resolves when the predicate succeeds and rejects
+   *        if the wait times out.
    */
   wait(
     predicate: () => boolean | Promise<boolean>,

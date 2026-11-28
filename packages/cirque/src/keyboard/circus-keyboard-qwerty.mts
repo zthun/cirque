@@ -1,10 +1,7 @@
 import { ZCircusKeyBuilder } from "./circus-key.mjs";
 
 /**
- * All keys that conform to the QWERTY layout.
- *
- * Note that these keys conform to the chrome standard since Node itself
- * uses the Chrome JavaScript engine.
+ * Named key descriptors for the QWERTY layout, including modifiers and numpad keys.
  */
 export const ZCircusKeyboardQwerty = Object.freeze({
   // Short side

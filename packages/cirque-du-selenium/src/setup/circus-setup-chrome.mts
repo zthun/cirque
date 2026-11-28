@@ -3,7 +3,7 @@ import { Browser, Builder, Capabilities } from "selenium-webdriver";
 import { ZCircusSetupBrowser } from "./circus-setup-browser.mjs";
 
 /**
- * A setup module for the chrome driver.
+ * Opens a Chrome session through Selenium WebDriver.
  */
 export class ZCircusSetupChrome extends ZCircusSetupBrowser {
   private _headless = false;
@@ -12,17 +12,17 @@ export class ZCircusSetupChrome extends ZCircusSetupBrowser {
    * Initializes a new instance of this object.
    *
    * @param url -
-   *        The url to route to.
+   *        The URL to open when the session starts.
    */
   public constructor(public readonly url: string) {
     super(url);
   }
 
   /**
-   * Sets the headless flag.
+   * Configures whether a new Chrome session runs without a visible window.
    *
    * @param value -
-   *        The value to set.
+   *        Whether to use headless mode. Defaults to true when called.
    *
    * @returns
    *        This object.
@@ -32,6 +32,7 @@ export class ZCircusSetupChrome extends ZCircusSetupBrowser {
     return this;
   }
 
+  /** {@inheritDoc ZCircusSetupBrowser.builder} */
   public async builder(): Promise<Builder> {
     const builder = new Builder()
       .forBrowser(Browser.CHROME)

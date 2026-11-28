@@ -5,7 +5,7 @@ import { ZCircusDriver } from "@zthun/cirque-du-dom";
 import type { ReactElement } from "react";
 
 /**
- * Represents a setup that renders a react component.
+ * Renders a React element with Testing Library and wraps its container in a DOM driver.
  */
 export class ZCircusSetupRenderer implements IZCircusSetup<IZCircusDriver> {
   private _result: RenderResult | null = null;
@@ -14,9 +14,9 @@ export class ZCircusSetupRenderer implements IZCircusSetup<IZCircusDriver> {
    * Initializes a new instance of this object.
    *
    * @param _element -
-   *        The react element to render.
+   *        The React element to render.
    * @param _options -
-   *        The options for the render.
+   *        Testing Library render options, such as a wrapper or container.
    */
   public constructor(
     private _element: ReactElement,
@@ -28,12 +28,20 @@ export class ZCircusSetupRenderer implements IZCircusSetup<IZCircusDriver> {
     _global.IS_REACT_ACT_ENVIRONMENT = false;
   }
 
+  /** Unmounts the rendered component and yields to the event loop. */
   public async destroy() {
     this._result?.unmount();
     this._result = null;
     await new Promise((resolve) => setTimeout(resolve, 1));
   }
 
+  /**
+   * Renders the element and yields to the event loop.
+   *
+   * @returns
+   *        A driver rooted at the render container. The promise rejects
+   *        if rendering fails.
+   */
   public async setup(): Promise<IZCircusDriver> {
     this._result = render(this._element, this._options);
     await new Promise((resolve) => setTimeout(resolve, 1));

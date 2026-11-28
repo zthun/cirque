@@ -8,16 +8,17 @@ import { last } from "lodash-es";
 import { ZChecklistItemComponentModel } from "./checklist-item.cm.mjs";
 
 /**
- * Represents the component model for the checklist component.
+ * Reads a checklist and adds items through its Add button.
  */
 export class ZChecklistComponentModel extends ZCircusComponentModel {
+  /** The selector for the checklist’s root element. */
   public static readonly Selector = ".ZChecklist-root";
 
   /**
-   * Gets whether the empty text is displayed.
+   * Checks whether the checklist contains any item elements.
    *
    * @returns
-   *        True if the empty text is displayed, false otherwise.
+   *        True if the checklist has no items.
    */
   public async empty(): Promise<boolean> {
     const text = await ZCircusBy.optional(
@@ -41,8 +42,7 @@ export class ZChecklistComponentModel extends ZCircusComponentModel {
    * Clicks the add button.
    *
    * @param value -
-   *        The value to set automatically.  If this is falsy, then
-   *        the current value is kept after adding.
+   *        The text to set after adding the item. Omit it to keep the initial text.
    *
    * @returns
    *        The new item that was just added.

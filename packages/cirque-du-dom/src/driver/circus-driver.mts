@@ -12,14 +12,15 @@ import { flush } from "../util/flush.mjs";
 import { squash } from "../util/squash.mjs";
 
 /**
- * Represents a circus driver that wraps an html element.
+ * Queries an HTML element and simulates user interactions through Testing Library.
  */
 export class ZCircusDriver implements IZCircusDriver {
   /**
    * Initializes a new instance of this object.
    *
    * @param element -
-   *        The element to wrap.
+   *        The element to wrap. The driver supplies a synthetic
+   *        bounding rectangle for simulated DOM environments.
    */
   public constructor(public readonly element: HTMLElement) {
     // JSDOM and happy-dom don't actually render anything so whenever we try to get the bounding client
@@ -39,6 +40,17 @@ export class ZCircusDriver implements IZCircusDriver {
       }) as unknown as DOMRect;
   }
 
+  /**
+   * Reads an attribute from the wrapped element.
+   *
+   * @param attribute -
+   *        The name of the attribute to read.
+   * @param fallback -
+   *        The value to use when the attribute is missing. Defaults to `null`.
+   *
+   * @returns
+   *        The attribute value or the fallback.
+   */
   public attribute<T extends string>(
     attribute: string,
     fallback: T | null = null,
@@ -47,10 +59,12 @@ export class ZCircusDriver implements IZCircusDriver {
     return Promise.resolve(attr == null ? fallback : attr);
   }
 
+  /** {@inheritDoc IZCircusDriver.tag} */
   public tag(): Promise<string> {
     return Promise.resolve(this.element.nodeName);
   }
 
+  /** {@inheritDoc IZCircusDriver.classes} */
   public classes(filter?: string[]): Promise<string[]> {
     const list = this.element.classList;
     const all = Array.from(list);
@@ -66,31 +80,39 @@ export class ZCircusDriver implements IZCircusDriver {
     return Promise.resolve(filtered);
   }
 
+  /** Returns the element’s trimmed text content. */
   public text(): Promise<string> {
     const t = trim(this.element.textContent || "");
     return Promise.resolve(t);
   }
 
+  /** {@inheritDoc IZCircusDriver.value} */
   public value(fallback: string): Promise<string>;
 
+  /** {@inheritDoc IZCircusDriver.value} */
   public value(): Promise<string | null>;
 
+  /** {@inheritDoc IZCircusDriver.value} */
   public value(fallback: string | null = null): Promise<string | null> {
     return Promise.resolve(get(this.element, "value", fallback));
   }
 
+  /** Reads the element’s `checked` property, defaulting to `false`. */
   public selected(): Promise<boolean> {
     return Promise.resolve(get(this.element, "checked", false));
   }
 
+  /** {@inheritDoc IZCircusDriver.disabled} */
   public disabled(): Promise<boolean> {
     return Promise.resolve(get(this.element, "disabled", false));
   }
 
+  /** {@inheritDoc IZCircusDriver.peek} */
   public peek(selector: string): Promise<boolean> {
     return Promise.resolve(!!this.element.querySelector(selector));
   }
 
+  /** {@inheritDoc IZCircusDriver.query} */
   public query(selector: string): Promise<IZCircusDriver[]> {
     const elements = Array.from(
       this.element.querySelectorAll<HTMLElement>(selector),
@@ -98,16 +120,19 @@ export class ZCircusDriver implements IZCircusDriver {
     return Promise.resolve(elements.map((e) => new ZCircusDriver(e)));
   }
 
+  /** {@inheritDoc IZCircusDriver.body} */
   public body(): Promise<IZCircusDriver> {
     return Promise.resolve(new ZCircusDriver(document.body));
   }
 
+  /** Returns a driver for the document’s active element, typically the body when focus is cleared. */
   public focused(): Promise<IZCircusDriver | null> {
     // JSDOM actually just focuses the body so this never actually returns null.
     const active = document.activeElement as HTMLElement;
     return Promise.resolve(new ZCircusDriver(active));
   }
 
+  /** {@inheritDoc IZCircusDriver.select} */
   public async select(selector: string): Promise<IZCircusDriver> {
     const drivers = await this.query(selector);
 
@@ -118,6 +143,16 @@ export class ZCircusDriver implements IZCircusDriver {
     return drivers[0];
   }
 
+  /**
+   * Runs the act through Testing Library user events and yields after it completes.
+   *
+   * @param act -
+   *        The ordered actions to run on the wrapped element.
+   *
+   * @returns
+   *        A promise that resolves after the event loop yields and rejects
+   *        if an action fails.
+   */
   public async perform(act: IZCircusAct): Promise<void> {
     const user = userEvent.setup({
       // As of 14.4.0, auto modify is not yet implemented, so we will do the modifications ourselves.
@@ -137,6 +172,7 @@ export class ZCircusDriver implements IZCircusDriver {
     await flush();
   }
 
+  /** {@inheritDoc IZCircusDriver.wait} */
   public async wait(
     predicate: () => boolean | Promise<boolean>,
     options?: IZCircusWaitOptions,

@@ -18,7 +18,7 @@ const _selector = (root: string, name?: string) => {
 };
 
 /**
- * Represents a by query language to query the driver by selectors.
+ * Finds elements by CSS selector and wraps them in component models.
  */
 export abstract class ZCircusBy {
   /**
@@ -29,11 +29,10 @@ export abstract class ZCircusBy {
    * @param CircusComponentModel -
    *        The model to construct.
    * @param selector -
-   *        The optional selector to query.  If this is falsy,
-   *        the the component model internal selector is used.
+   *        The CSS selector to query. Defaults to the model’s static `Selector`.
    *
    * @returns
-   *        A list of component models that match the selector.
+   *        The matching component models, or an empty array if none match.
    */
   public static async all<T extends ZCircusComponentModel>(
     driver: IZCircusDriver,
@@ -45,20 +44,18 @@ export abstract class ZCircusBy {
   }
 
   /**
-   * Queries the driver by a specific css selector and
-   * returns the first item found.
+   * Waits for a CSS selector to match and constructs a model for the first match.
    *
    * @param driver -
    *        The root driver to query.
    * @param CircusComponentModel -
    *        The model type to construct using the child driver.
    * @param selector -
-   *        The css target selector that describes the root of the
-   *        CircusComponentModel
+   *        The CSS selector for the model’s root element.
    *
    * @returns
-   *        A new instance of CircusComponentModel.  If no target
-   *        is found, then this method rejects with an Error.
+   *        The first matching component model. The promise rejects if no
+   *        match is found before the driver’s wait expires.
    */
   public static async css<T extends ZCircusComponentModel>(
     driver: IZCircusDriver,
@@ -75,22 +72,19 @@ export abstract class ZCircusBy {
   }
 
   /**
-   * Returns the first discovered component model that matches the inner Selector.
+   * Waits for the first element that matches the model’s static `Selector`.
    *
    * @param driver -
    *        The driver to query.
    * @param CircusComponentModel -
    *        The component model to construct.
    * @param name -
-   *        The optional name.  If this is falsy,
-   *        then the basic selector is used, otherwise
-   *        the first component that matches the selector
-   *        that also has a "name" or "data-name" attribute
-   *        with the matching value.
+   *        When supplied, the required value of the `name` or `data-name`
+   *        attribute on the matching element.
    *
    * @returns
-   *        A new instance of CircusComponentModel.  If no
-   *        target is found, then this method rejects with an Error.
+   *        The first matching component model. The promise rejects if no
+   *        match is found before the driver’s wait expires.
    */
   public static first<T extends ZCircusComponentModel>(
     driver: IZCircusDriver,
@@ -102,14 +96,15 @@ export abstract class ZCircusBy {
   }
 
   /**
-   * Same as first, but returns null if no such component exists.
+   * Queries once for the first element that matches the model’s static `Selector`.
    *
    * @param driver -
    *        The driver to query.
    * @param CircusComponentModel -
    *        The component model to construct.
    * @param name -
-   *        The optional name.
+   *        When supplied, the required value of the `name` or `data-name`
+   *        attribute on the matching element.
    *
    * @returns
    *        The first component that matches or null if no such component exists.

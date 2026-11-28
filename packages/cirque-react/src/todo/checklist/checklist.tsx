@@ -11,18 +11,20 @@ interface IZCheckItem {
   value: string;
 }
 
+/** Options for a checklist in the sample app. */
 export interface IZChecklist {
+  /** The checklist name, used for its heading and `data-name` attribute. */
   name?: string;
 }
 
 /**
- * Represents a checklist where items can be added and removed.
+ * Renders a checklist with editable items and a button to add more.
  *
  * @param props -
- *        The properties for the checklist.
+ *        The checklist’s display and lookup name.
  *
  * @returns
- *        The jsx to render the checklist.
+ *        The checklist element.
  */
 export function ZChecklist(props: IZChecklist) {
   const { name } = props;

@@ -6,13 +6,23 @@ import type { IZCircusReactHook } from "../driver/circus-react-hook.mjs";
 import { ZCircusReactHook } from "../driver/circus-react-hook.mjs";
 
 /**
- * Represents a setup mechanism that renders a react hook.
+ * Renders a React hook and returns a driver that owns its cleanup.
+ *
+ * @typeParam T -
+ *        The hook’s return type.
+ * @typeParam P -
+ *        The props accepted by the render callback.
  */
 export class ZCircusSetupHook<T, P> implements IZCircusSetup<
   IZCircusReactHook<T, P>
 > {
   /**
    * Initializes a new instance of this object.
+   *
+   * @param _render -
+   *        The callback that invokes the hook with its props.
+   * @param _options -
+   *        Testing Library render-hook options, such as initial props or a wrapper.
    */
   public constructor(
     private _render: (props: P) => T,
@@ -25,10 +35,11 @@ export class ZCircusSetupHook<T, P> implements IZCircusSetup<
   }
 
   /**
-   * Renders the hook and returns the result.
+   * Renders the hook and yields to the event loop.
    *
    * @returns
-   *      The hook driver to retrieve the current value.
+   *        A hook driver for reading, rerendering, and unmounting the hook.
+   *        The promise rejects if rendering fails.
    */
   public async setup(): Promise<IZCircusReactHook<T, P>> {
     const result = renderHook<T, P>(this._render, this._options);

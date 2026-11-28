@@ -3,10 +3,10 @@ import "./todo-app.less";
 import { ZChecklist } from "./checklist/checklist.js";
 
 /**
- * Represents the main entry point for the application.
+ * Renders the sample app with Today and Tomorrow checklists.
  *
  * @returns
- *        The jsx to render the application.
+ *        The root element of the sample app.
  */
 export function ZTodoApp() {
   return (

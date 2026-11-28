@@ -3,9 +3,10 @@ import { ZCircusBy, ZCircusComponentModel } from "@zthun/cirque";
 import { ZChecklistComponentModel } from "./checklist/checklist.cm.mjs";
 
 /**
- * Represents the component model for the ZTodoApp
+ * Locates the named checklists in the sample todo app.
  */
 export class ZTodoAppComponentModel extends ZCircusComponentModel {
+  /** The selector for the todo app’s root element. */
   public static readonly Selector = ".ZTodoApp-root";
 
   /**

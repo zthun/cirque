@@ -9,7 +9,7 @@ import type {
 import { ZCircusActionType } from "./circus-action.mjs";
 
 /**
- * Represents an ordered act in a circus.
+ * An ordered sequence of actions for a driver to perform.
  */
 export interface IZCircusAct {
   /**
@@ -121,10 +121,10 @@ export class ZCircusActBuilder {
   public rightMouseUp: () => this = this._mouseUp.bind(this, "Right");
 
   /**
-   * Adds custom magic action.
+   * Appends an asynchronous callback to the act.
    *
    * @param action -
-   *        The action function that will be invoked to produce the magic.
+   *        The callback to run when the driver reaches this action.
    *
    * @returns
    *        This object.
@@ -142,8 +142,7 @@ export class ZCircusActBuilder {
    * @param key -
    *        The key to press.
    * @param times -
-   *        The number of times to press the key.  Does it just once
-   *        if not supplied.
+   *        The number of key presses. Defaults to one.
    *
    * @returns
    *        This object.
@@ -182,8 +181,9 @@ export class ZCircusActBuilder {
   /**
    * Types a string of characters.
    *
-   * You will only really be able to put strings of single digit characters
-   * into this, so special characters will be handled as individual chars.
+   * Appends a key press for each supported QWERTY character and adds Shift
+   * for shifted characters. Characters without a mapping are skipped.
+   * Use {@link ZCircusActBuilder.press} for named keys such as Enter.
    *
    * @param keys -
    *        The keys to press as a string.
@@ -212,7 +212,8 @@ export class ZCircusActBuilder {
   /**
    * Builds the circus act.
    *
-   * @returns The built act.
+   * @returns
+   *        An act with a copy of the builder’s current action list.
    */
   public build(): IZCircusAct {
     return {
