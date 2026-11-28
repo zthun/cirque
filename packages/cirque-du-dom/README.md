@@ -25,10 +25,10 @@ This package provides two setup classes:
 [**ZCircusSetupHtmlElement**](./src/setup/circus-setup-html-element.mts).
 
 Use `ZCircusSetupHtml` to render an HTML string inside a `div` container. Use
-`ZCircusSetupHtmlElement` to provide your own container template. The latter
-clones the template and appends the clone to `document.body`; it does not attach
-the original element. Both setups return a driver for the container and remove
-that container when the setup is destroyed. Use
+`ZCircusSetupHtmlElement` to provide an `HTMLElement` as a container template.
+It clones the template and appends the clone to `document.body`; it does not
+attach the original element. Both setups return a driver for the container and
+remove that container when the setup is destroyed. Use
 `ZCircusDestroy.sequential(driver, renderer)` to clean up both objects.
 
 Run DOM tests in an environment that provides `document`, such as happy-dom or

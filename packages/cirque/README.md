@@ -38,6 +38,8 @@ array if none match; `select` returns the first matching element and rejects if
 none match.
 
 ```ts
+import type { IZCircusDriver } from "@zthun/cirque";
+
 function findElementsByName(
   driver: IZCircusDriver,
   name: string,
@@ -62,11 +64,17 @@ consume their shared interfaces. For React unit tests, use
 [ZCircusSetupRenderer](../cirque-du-react/src/setup/circus-setup-renderer.mts).
 
 ```tsx
+import type { IZCircusDriver } from "@zthun/cirque";
+import { ZCircusDestroy } from "@zthun/cirque";
+import { ZCircusSetupRenderer } from "@zthun/cirque-du-react";
+
+// Import MyComponentUnderTest and its component model from your application.
 const element = <MyComponentUnderTest />;
 const renderer = new ZCircusSetupRenderer(element);
-const driver = await renderer.setup();
-// The driver points to the rendered container.
+let driver: IZCircusDriver | undefined;
 try {
+  // The driver points to the rendered container.
+  driver = await renderer.setup();
   await driver.query(MyComponentUnderTestComponentModel.Selector);
 } finally {
   await ZCircusDestroy.sequential(driver, renderer);
@@ -83,6 +91,8 @@ initial delay with `ZCircusWaitOptionsBuilder`; the defaults are a 10-second
 timeout and no initial delay.
 
 ```ts
+import { ZCircusActBuilder, ZCircusComponentModel } from "@zthun/cirque";
+
 export class MyModalComponentModel extends ZCircusComponentModel {
   public static readonly Selector = ".MyModal-root";
 
@@ -100,8 +110,8 @@ export class MyModalComponentModel extends ZCircusComponentModel {
 ```
 
 Use `ZCircusDestroy.sequential(driver, renderer)` to clean up both the driver
-and its setup, in that order. The helper skips missing objects and optional
-`destroy` methods.
+and its setup, in that order. The helper skips missing objects and objects
+without a `destroy` method.
 
 ### Component Models
 
@@ -219,7 +229,8 @@ Each driver has a `perform` method that runs the act against its DOM context.
 You are the ringmaster: provide the script, and the driver performs it.
 
 The following example types into a form and clicks the submit button. It assumes
-that `MyForm`, `MyService`, and `mockService` are defined in your application.
+that `MyForm` and `MyService` are defined in your application and `mockService`
+is provided by your test helpers.
 
 ```tsx
 import type { IZCircusDriver } from "@zthun/cirque";

@@ -17,15 +17,14 @@ Welcome to the show. We hope you enjoy your stay!
 ## Component Model
 
 You might have heard of the Page Object Model (POM) in the QA world. A page
-object models a single web page and the interactions that make up that page.
+object models a single web page and the interactions available on that page.
 
 Circus applies this idea to individual components. A component model describes
 how to interact with a React component, a native web component, an Angular
 component, or another reusable part of a page. You implement the model alongside
 the component so tests and bots can share the same interaction logic.
 
-For example, let's say I have a list component that displays a checklist of
-items. In this case, the component model may look something like this:
+For example, a component model for a checklist might look like this:
 
 ```ts
 // checklist.cm.mts
@@ -71,9 +70,9 @@ attributes that the model uses to locate each part.
 
 ## Packages
 
-| Name                                                                 | For                                                                |
-| -------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| [@zthun/cirque](./packages/cirque/README.md)                         | Shared drivers, component models, actions, and keyboard utilities. |
-| [@zthun/cirque-du-dom](./packages/cirque-du-dom/README.md)           | A package for manipulating a browser DOM structure.                |
-| [@zthun/cirque-du-react](./packages/cirque-du-react/README.md)       | A testing package for unit testing in React.                       |
-| [@zthun/cirque-du-selenium](./packages/cirque-du-selenium/README.md) | A testing package for end-to-end testing using Selenium.           |
+| Name                                                                 | For                                                                          |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| [@zthun/cirque](./packages/cirque/README.md)                         | Shared driver interfaces, component models, actions, and keyboard utilities. |
+| [@zthun/cirque-du-dom](./packages/cirque-du-dom/README.md)           | An adapter for unit testing web components and DOM-based UIs.                |
+| [@zthun/cirque-du-react](./packages/cirque-du-react/README.md)       | An adapter for React unit tests.                                             |
+| [@zthun/cirque-du-selenium](./packages/cirque-du-selenium/README.md) | An adapter for end-to-end tests with Selenium.                               |

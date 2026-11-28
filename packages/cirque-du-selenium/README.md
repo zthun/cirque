@@ -35,7 +35,7 @@ the browser session through its setup.
 
 This Cucumber example assumes that `MyPageComponentModel` is defined in your
 application. Both the driver and browser setup are retained so the `After` hook
-can destroy them in order.
+can destroy the driver before the setup.
 
 ```ts
 import { After, Given } from "@cucumber/cucumber";

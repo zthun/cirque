@@ -37,7 +37,9 @@ Hook testing does not use component models, but `ZCircusSetupHook` provides a
 convenient wrapper around `renderHook`. It accepts a hook callback and optional
 render-hook options. The returned `IZCircusReactHook` provides `current()`,
 `rerender(props?)`, and `destroy()` methods; it does not implement
-`IZCircusDriver`. Call `destroy()` on the hook driver to unmount the hook.
+`IZCircusDriver`. Use `ZCircusDestroy.sequential(driver, renderer)` for hook
+cleanup as well; the hook driver unmounts the hook, and the helper skips the
+setup if it has no `destroy` method.
 
 ## Driver
 
@@ -59,7 +61,7 @@ import type { IZCircusDriver } from "@zthun/cirque";
 import { ZCircusBy, ZCircusDestroy } from "@zthun/cirque";
 import { ZCircusSetupRenderer } from "@zthun/cirque-du-react";
 import { afterEach, describe, expect, it } from "vitest";
-import { MyComponent } from "./my-component.ts";
+import { MyComponent } from "./my-component.js";
 import { MyComponentModel } from "./my-component.cm.mjs";
 
 describe("MyComponent", () => {
