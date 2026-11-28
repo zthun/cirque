@@ -6,7 +6,7 @@ provides setup and driver implementations backed by `HTMLElement`,
 
 ## Installation
 
-For unit testing, install the adapter as a development dependency:
+Install the adapter as a development dependency for unit tests.
 
 ```sh
 # npm
@@ -18,18 +18,21 @@ yarn add --dev @zthun/cirque @zthun/cirque-du-dom
 If your library exports component models, include `@zthun/cirque` as a
 dependency or peer dependency instead.
 
-## Setup
+## Features
 
-This package provides two setup classes:
-[**ZCircusSetupHtml**](./src/setup/circus-setup-html.mts) and
-[**ZCircusSetupHtmlElement**](./src/setup/circus-setup-html-element.mts).
+| Feature                              | Description                                            |
+| ------------------------------------ | ------------------------------------------------------ |
+| [DOM driver](./src/driver/README.md) | Query elements and simulate user interactions.         |
+| [HTML setup](./src/setup/README.md)  | Mount markup or an element template as a test fixture. |
+
+## Setup
 
 Use `ZCircusSetupHtml` to render an HTML string inside a `div` container. Use
 `ZCircusSetupHtmlElement` to provide an `HTMLElement` as a container template.
-It clones the template and appends the clone to `document.body`; it does not
-attach the original element. Both setups return a driver for the container and
-remove that container when the setup is destroyed. Use
-`ZCircusDestroy.sequential(driver, renderer)` to clean up both objects.
+It clones the template and appends the clone to `document.body`. Both setups
+return a driver for the container and remove that container when the setup is
+destroyed. Use `ZCircusDestroy.sequential(driver, renderer)` to clean up both
+objects.
 
 Run DOM tests in an environment that provides `document`, such as happy-dom or
 jsdom. Register any custom elements before calling `setup()`.

@@ -6,7 +6,7 @@ This is the Circus adapter for React unit tests. It wraps the `render` and
 
 ## Installation
 
-For unit testing, install the adapter as a development dependency:
+Install the adapter as a development dependency for unit tests.
 
 ```sh
 # npm
@@ -15,41 +15,39 @@ npm install --save-dev @zthun/cirque @zthun/cirque-du-react
 yarn add --dev @zthun/cirque @zthun/cirque-du-react
 ```
 
-The package expects compatible `react` and `react-dom` peer dependencies
-(currently React 18.2 or later, up to but excluding React 20). Run tests in an
-environment that provides a DOM, such as happy-dom or jsdom.
+The package expects `react` and `react-dom` peer dependencies in the range
+`>=18.2.0 <20.0.0`. Run tests in an environment that provides a DOM, such as
+happy-dom or jsdom.
 
 If your library exports component models, include `@zthun/cirque` as a
 dependency or peer dependency instead.
 
-## Setup
+## Features
 
-This package provides two setup classes:
-[**ZCircusSetupRenderer**](./src/setup/circus-setup-renderer.mts) for components
-and [**ZCircusSetupHook**](./src/setup/circus-setup-hook.mts) for hooks.
+| Feature                                     | Description                                                  |
+| ------------------------------------------- | ------------------------------------------------------------ |
+| [React setup](./src/setup/README.md)        | Render React elements or hooks with Testing Library.         |
+| [React hook driver](./src/driver/README.md) | Read a hook's result, rerender it with props, or unmount it. |
+
+## Setup
 
 `ZCircusSetupRenderer` accepts a React element and optional render options. Its
 `setup()` method returns a DOM driver for the rendered container. Call
 `ZCircusDestroy.sequential(driver, renderer)` to clean up the driver and unmount
 the component through its renderer.
 
-Hook testing does not use component models, but `ZCircusSetupHook` provides a
-convenient wrapper around `renderHook`. It accepts a hook callback and optional
-render-hook options. The returned `IZCircusReactHook` provides `current()`,
-`rerender(props?)`, and `destroy()` methods; it does not implement
-`IZCircusDriver`. Use `ZCircusDestroy.sequential(driver, renderer)` for hook
-cleanup as well; the hook driver unmounts the hook, and the helper skips the
-setup if it has no `destroy` method.
+`ZCircusSetupHook` accepts a hook callback and optional render-hook options. The
+returned hook driver exposes `current()`, `rerender(props?)`, and `destroy()`.
+Call `destroy()` on the hook driver to unmount the hook.
 
 ## Driver
 
-Component models use the shared `IZCircusDriver` interface, so they do not need
-to depend on a React-specific driver.
+Component models use the shared `IZCircusDriver` interface.
 
 The setup classes disable `IS_REACT_ACT_ENVIRONMENT` and allow the event loop to
 flush after rendering. Component actions use the DOM driver's event handling and
-flushing. This implementation does not wrap every update in React's `act()`; use
-`driver.wait()` when an assertion depends on an asynchronous change.
+flushing. Use `driver.wait()` when a component assertion depends on an
+asynchronous change.
 
 ## Example
 

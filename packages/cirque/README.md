@@ -22,6 +22,16 @@ npm install @zthun/cirque
 yarn add @zthun/cirque
 ```
 
+## Features
+
+| Feature                                          | Description                                               |
+| ------------------------------------------------ | --------------------------------------------------------- |
+| [Component models](./src/component/README.md)    | Reuse UI interactions across test environments.           |
+| [Cleanup](./src/destroyable/README.md)           | Release resources in test teardown.                       |
+| [Drivers and waits](./src/driver/README.md)      | Query elements, read their state, and wait for changes.   |
+| [Keyboard keys](./src/keyboard/README.md)        | Use QWERTY keys or define custom key descriptors.         |
+| [Setup and actions](./src/performance/README.md) | Prepare a test environment and compose user interactions. |
+
 ## Usage
 
 There are several classes, helpers, and interfaces that can help you implement
@@ -31,11 +41,9 @@ tests and component models.
 
 At the heart of the Circus framework is the
 [**IZCircusDriver**](./src/driver/circus-driver.mts) interface. A driver wraps a
-DOM context and the interactions available within it. If you have used Selenium,
-this interface should feel familiar. Two common methods are `query` and
-`select`: `query` returns all elements that match a CSS selector, or an empty
-array if none match; `select` returns the first matching element and rejects if
-none match.
+DOM context and the interactions available within it. The `query` method returns
+all elements that match a CSS selector, or an empty array. The `select` method
+returns the first match and rejects if none exists.
 
 ```ts
 import type { IZCircusDriver } from "@zthun/cirque";
@@ -59,8 +67,8 @@ function findElementByName(
 
 To obtain a driver, use an
 [**IZCircusSetup**](./src/performance/circus-setup.mts) implementation. The
-setup and driver implementations depend on the framework; component models
-consume their shared interfaces. For React unit tests, use
+setup and driver implementations depend on the framework. Component models use
+their shared interfaces. For React unit tests, use
 [ZCircusSetupRenderer](../cirque-du-react/src/setup/circus-setup-renderer.mts).
 
 ```tsx
@@ -117,9 +125,9 @@ without a `destroy` method.
 
 Component models can extend
 [**ZCircusComponentModel**](./src/component/circus-component-model.mts), which
-stores the driver passed to the constructor. Extending this class is optional: a
-compatible model needs a constructor that accepts a driver, a public `driver`
-property, and a static `Selector`.
+stores the driver passed to the constructor. A compatible model needs a
+constructor that accepts a driver, a public `driver` property, and a static
+`Selector`. Extending the base class is optional.
 
 [**ZCircusBy**](./src/component/circus-by.mts) provides helpers for constructing
 models. `all` returns every matching model, and `optional` returns the first
@@ -218,15 +226,15 @@ describe("MyCard", () => {
 
 ### Performances
 
-What would a circus be without a performance? The **ZCircusActBuilder** builds
-an ordered sequence of actions, usually keyboard and mouse interactions.
+The **ZCircusActBuilder** builds an ordered sequence of keyboard, mouse, or
+custom actions.
 
 Pressing a key produces a `KeyDown` action, and releasing it produces a `KeyUp`
 action. Mouse buttons similarly produce `MouseDown` and `MouseUp` actions. The
 builder combines these into operations such as `press`, `type`, and `click`.
 
-Each driver has a `perform` method that runs the act against its DOM context.
-You are the ringmaster: provide the script, and the driver performs it.
+Pass the built act to the driver's `perform` method to run it against its
+current element.
 
 The following example types into a form and clicks the submit button. It assumes
 that `MyForm` and `MyService` are defined in your application and `mockService`
@@ -311,7 +319,7 @@ describe("MyForm", () => {
 });
 ```
 
-## Conclusion
+## Adapters
 
 The driver abstracts DOM interactions, performances describe user actions, and
 component models make those interactions reusable across unit and end-to-end

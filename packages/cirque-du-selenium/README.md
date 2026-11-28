@@ -6,7 +6,7 @@ provides browser setup classes and a driver that implements the shared
 
 ## Installation
 
-For end-to-end testing, install the adapter as a development dependency:
+Install the adapter as a development dependency for end-to-end tests.
 
 ```sh
 # npm
@@ -19,11 +19,21 @@ If your library exports component models, include `@zthun/cirque` as a
 dependency or peer dependency instead. Code that uses Selenium at runtime, such
 as a workflow bot, also needs the adapter as a runtime dependency.
 
+Run the adapter in Node.js and use a version supported by the installed
+`selenium-webdriver` release. Make the browser under test and its compatible
+WebDriver available to Selenium.
+
+## Features
+
+| Feature                                   | Description                                            |
+| ----------------------------------------- | ------------------------------------------------------ |
+| [Browser setup](./src/setup/README.md)    | Configure, open, and close a Selenium browser session. |
+| [Selenium driver](./src/driver/README.md) | Query and interact with elements in that session.      |
+
 ## Browsers
 
-The package provides setup classes for Chrome, Firefox, and Edge:
-`ZCircusSetupChrome`, `ZCircusSetupFirefox`, and `ZCircusSetupEdge`. It does not
-provide setup classes for Safari or Internet Explorer.
+The package provides `ZCircusSetupChrome`, `ZCircusSetupFirefox`, and
+`ZCircusSetupEdge`.
 
 Each setup accepts the URL to open and returns a driver rooted at the page's
 `html` element. Chrome also supports `.headless()`. All browser setups support
