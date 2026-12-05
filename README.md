@@ -1,10 +1,9 @@
-# Zthunworks Circus
+# Circus
 
-Zthunworks Circus lets you reuse the same UI component models in unit and
-end-to-end tests. A component model defines the selectors and interactions for
-one part of the UI. Circus provides a shared driver interface and adapters for
-DOM fixtures, React, and Selenium so each test environment can run those
-interactions.
+Circus lets you reuse the same UI component models in unit and end-to-end tests.
+A component model defines the selectors and interactions for one part of the UI.
+Circus provides a shared driver interface and adapters for DOM fixtures, React,
+and Selenium so each test environment can run those interactions.
 
 ## Packages
 
