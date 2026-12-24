@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [7.2.20](https://github.com/zthun/cirque/compare/v7.2.19...v7.2.20) (2026-12-24)
+
+**Note:** Version bump only for package @zthun/cirque
+
 ## [7.2.19](https://github.com/zthun/cirque/compare/v7.2.18...v7.2.19) (2026-12-22)
 
 **Note:** Version bump only for package @zthun/cirque

@@ -3718,13 +3718,13 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@zthun/cirque-du-dom@npm:^7.2.19, @zthun/cirque-du-dom@workspace:packages/cirque-du-dom":
+"@zthun/cirque-du-dom@npm:^7.2.20, @zthun/cirque-du-dom@workspace:packages/cirque-du-dom":
   version: 0.0.0-use.local
   resolution: "@zthun/cirque-du-dom@workspace:packages/cirque-du-dom"
   dependencies:
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/user-event": "npm:^14.6.15"
-    "@zthun/cirque": "npm:^7.2.19"
+    "@zthun/cirque": "npm:^7.2.20"
     "@zthun/janitor-ts-config": "npm:^21.2.8"
     "@zthun/janitor-vite": "npm:^21.2.13"
     lodash-es: "npm:^4.18.1"
@@ -3734,14 +3734,14 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@zthun/cirque-du-react@npm:^7.2.19, @zthun/cirque-du-react@workspace:packages/cirque-du-react":
+"@zthun/cirque-du-react@npm:^7.2.20, @zthun/cirque-du-react@workspace:packages/cirque-du-react":
   version: 0.0.0-use.local
   resolution: "@zthun/cirque-du-react@workspace:packages/cirque-du-react"
   dependencies:
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
-    "@zthun/cirque": "npm:^7.2.19"
-    "@zthun/cirque-du-dom": "npm:^7.2.19"
+    "@zthun/cirque": "npm:^7.2.20"
+    "@zthun/cirque-du-dom": "npm:^7.2.20"
     "@zthun/janitor-ts-config": "npm:^21.2.8"
     "@zthun/janitor-vite": "npm:^21.2.13"
     react: "npm:^19.3.1"
@@ -3755,11 +3755,11 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@zthun/cirque-du-selenium@npm:^7.2.19, @zthun/cirque-du-selenium@workspace:packages/cirque-du-selenium":
+"@zthun/cirque-du-selenium@npm:^7.2.20, @zthun/cirque-du-selenium@workspace:packages/cirque-du-selenium":
   version: 0.0.0-use.local
   resolution: "@zthun/cirque-du-selenium@workspace:packages/cirque-du-selenium"
   dependencies:
-    "@zthun/cirque": "npm:^7.2.19"
+    "@zthun/cirque": "npm:^7.2.20"
     "@zthun/janitor-ts-config": "npm:^21.2.8"
     "@zthun/janitor-vite": "npm:^21.2.13"
     lodash-es: "npm:^4.18.1"
@@ -3776,9 +3776,9 @@ __metadata:
   dependencies:
     "@cucumber/cucumber": "npm:^13.3.0"
     "@types/node": "npm:^26.6.12"
-    "@zthun/cirque": "npm:^7.2.19"
-    "@zthun/cirque-du-react": "npm:^7.2.19"
-    "@zthun/cirque-du-selenium": "npm:^7.2.19"
+    "@zthun/cirque": "npm:^7.2.20"
+    "@zthun/cirque-du-react": "npm:^7.2.20"
+    "@zthun/cirque-du-selenium": "npm:^7.2.20"
     "@zthun/janitor-ts-config": "npm:^21.2.8"
     "@zthun/janitor-vite": "npm:^21.2.13"
     less: "npm:^4.9.1"
@@ -3792,7 +3792,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@zthun/cirque@npm:^7.2.19, @zthun/cirque@workspace:packages/cirque":
+"@zthun/cirque@npm:^7.2.20, @zthun/cirque@workspace:packages/cirque":
   version: 0.0.0-use.local
   resolution: "@zthun/cirque@workspace:packages/cirque"
   dependencies:
