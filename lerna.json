@@ -1,7 +1,7 @@
 {
   "npmClient": "yarn",
   "stream": true,
-  "version": "7.2.20",
+  "version": "7.2.21",
   "nx": true,
   "command": {
     "publish": {
